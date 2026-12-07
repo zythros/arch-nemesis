@@ -3,8 +3,9 @@
 source "$(dirname "$(readlink -f "$0")")/lib.sh"
 ##################################################################################################################################
 # Author    : zythros
-# Purpose   : Theme the SDDM login screen with Simplicity, from the
-#             personal fork github.com/zythros/simplicity-sddm-theme
+# Purpose   : Theme the SDDM login screen with Simplicity (green Matrix
+#             look), from the personal fork
+#             github.com/zythros/simplicity-sddm-theme
 #             (upstream: https://gitlab.com/isseigx/simplicity-sddm-theme,
 #             GPL-3.0+). Customizations live in the fork, like dwm/dmenu.
 #
@@ -22,10 +23,15 @@ source "$(dirname "$(readlink -f "$0")")/lib.sh"
 #                  even have (SDDM >= 0.16 reads conf.d drop-ins; upstream's
 #                  README points at the same thing).
 #
+#             The fork's look is a green Matrix theme (digital rain, terminal-
+#             style login box); colors, font and rain are set in the theme's
+#             theme.conf.
+#
 #             Dependencies: the theme declares QtVersion=6 and only imports
 #             QtQuick / Controls / Effects / Layouts, all in qt6-declarative,
-#             which sddm itself already pulls in. noto-fonts is installed
-#             because upstream recommends Noto Sans for the greeter.
+#             which sddm itself already pulls in. ttf-jetbrains-mono-nerd is
+#             the theme's monospace font (also installed by 803); noto-fonts
+#             stays as a general fallback.
 #
 #             Re-run any time to pull changes from the fork. Takes effect the next
 #             time the greeter starts (logout, `systemctl restart sddm`, or
@@ -69,7 +75,7 @@ SDDM_CONF="/etc/sddm.conf.d/10-theme.conf"
 ##################################################################################################################################
 
 echo "Checking dependencies ..."
-for pkg in sddm qt6-declarative git noto-fonts; do
+for pkg in sddm qt6-declarative git noto-fonts ttf-jetbrains-mono-nerd; do
     pacman -Q "$pkg" &>/dev/null || pkg_install "$pkg"
 done
 
