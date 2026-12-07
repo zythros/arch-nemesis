@@ -24,6 +24,7 @@ ENTRIES=(
     "804-picom-setup.sh"        "Install picom; constant terminal opacity 90%, text stays crisp (bare metal only)"
     "805-starship-setup.sh"     "Install starship prompt; write powerline config (tide palette, official repo only)"
     "806-dpms-setup.sh"         "Disable display sleep/blanking for SDDM's greeter and the dwm session"
+    "807-sddm-theme-setup.sh"   "Theme the SDDM login screen with Simplicity (from upstream git, not AUR)"
     "810-wallpaper-setup.sh"    "Set up wallpaper cycling system"
     "820-dmenu-setup.sh"        "Build dmenu; wire j4-dmenu-desktop into dwm"
     "830-slstatus-setup.sh"     "Build slstatus; write CPU/RAM/datetime to DWM bar"
