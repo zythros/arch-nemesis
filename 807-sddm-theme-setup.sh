@@ -3,14 +3,18 @@
 source "$(dirname "$(readlink -f "$0")")/lib.sh"
 ##################################################################################################################################
 # Author    : zythros
-# Purpose   : Theme the SDDM login screen with Simplicity
-#             (https://gitlab.com/isseigx/simplicity-sddm-theme, GPL-3.0+).
+# Purpose   : Theme the SDDM login screen with Simplicity, from the
+#             personal fork github.com/zythros/simplicity-sddm-theme
+#             (upstream: https://gitlab.com/isseigx/simplicity-sddm-theme,
+#             GPL-3.0+). Customizations live in the fork, like dwm/dmenu.
 #
 #             Upstream only packages it in the AUR (simplicity-sddm-theme-git),
 #             and this repo stays official-repos-only by design (see lib.sh),
-#             so the theme is installed straight from its git source instead:
-#               1. Clone/update the upstream repo to ~/.local/src — same
-#                  clone-or-pull pattern as 820/830.
+#             so the theme is installed straight from git instead:
+#               1. Clone/update the fork to ~/.local/src — same
+#                  clone-or-pull pattern as 820/830. Upstream is added as the
+#                  'upstream' remote; pull its fixes with
+#                    git fetch upstream && git merge upstream/master
 #               2. Copy its simplicity/ folder to /usr/share/sddm/themes/,
 #                  replacing any older copy so updates actually land.
 #               3. Select it with a drop-in in /etc/sddm.conf.d/ instead of
@@ -23,7 +27,7 @@ source "$(dirname "$(readlink -f "$0")")/lib.sh"
 #             which sddm itself already pulls in. noto-fonts is installed
 #             because upstream recommends Noto Sans for the greeter.
 #
-#             Re-run any time to pull upstream changes. Takes effect the next
+#             Re-run any time to pull changes from the fork. Takes effect the next
 #             time the greeter starts (logout, `systemctl restart sddm`, or
 #             reboot). Preview without logging out:
 #               sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/simplicity
@@ -54,7 +58,8 @@ tput sgr0
 echo
 
 THEME_NAME="simplicity"
-THEME_REPO="https://gitlab.com/isseigx/simplicity-sddm-theme.git"
+THEME_REPO="https://github.com/zythros/simplicity-sddm-theme.git"
+THEME_UPSTREAM="https://gitlab.com/isseigx/simplicity-sddm-theme.git"
 THEME_SRC="$HOME/.local/src/simplicity-sddm-theme"
 THEME_DIR="/usr/share/sddm/themes/$THEME_NAME"
 SDDM_CONF="/etc/sddm.conf.d/10-theme.conf"
@@ -73,11 +78,16 @@ echo "Dependencies ready."
 tput sgr0
 
 ##################################################################################################################################
-# 2. Clone or update upstream source
+# 2. Clone or update the fork
 ##################################################################################################################################
 
 echo
 if [ -d "$THEME_SRC/.git" ]; then
+    # Older runs cloned upstream directly — repoint origin at the fork.
+    if [ "$(git -C "$THEME_SRC" remote get-url origin)" != "$THEME_REPO" ]; then
+        echo "Pointing origin at $THEME_REPO ..."
+        git -C "$THEME_SRC" remote set-url origin "$THEME_REPO"
+    fi
     tput setaf 3
     echo "Updating Simplicity source ..."
     tput sgr0
@@ -95,6 +105,9 @@ else
     mkdir -p "$(dirname "$THEME_SRC")"
     git clone "$THEME_REPO" "$THEME_SRC"
 fi
+
+git -C "$THEME_SRC" remote get-url upstream &>/dev/null \
+    || git -C "$THEME_SRC" remote add upstream "$THEME_UPSTREAM"
 
 if [ ! -f "$THEME_SRC/$THEME_NAME/Main.qml" ]; then
     tput setaf 1
