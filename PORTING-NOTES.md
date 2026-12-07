@@ -1,4 +1,4 @@
-# Porting notes: artix-nemesis (OpenRC) → arch-systemd-nemesis (systemd)
+# Porting notes: artix-nemesis (OpenRC) → arch-nemesis (systemd)
 
 This documents exactly what changed going from `zythros/artix-nemesis`
 (Artix Linux, OpenRC) to this repo (Arch Linux, systemd), and — more

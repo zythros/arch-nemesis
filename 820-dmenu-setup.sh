@@ -5,7 +5,7 @@ source "$(dirname "$(readlink -f "$0")")/lib.sh"
 # Author    : zythros
 # Purpose   : Build dmenu from zythros fork; wire j4-dmenu-desktop into dwm
 #
-# dwm differences vs arch-nemesis 820:
+# dwm differences vs the old arch-nemesis fork (arcolinux-nemesis) 820:
 #   - Clone to ~/.local/src/dmenu (not ~/.config/arco-chadwm/dmenu)
 #   - No sxhkdrc — patches dwm config.h dmenucmd[] to call a wrapper script,
 #     then rebuilds dwm (same pattern as 802's wallpaper keybind patch)

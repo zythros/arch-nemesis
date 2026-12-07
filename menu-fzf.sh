@@ -1,7 +1,7 @@
 #!/bin/bash
 ##################################################################################################################################
 # Author    : zythros
-# Purpose   : fzf-based menu to select and run arch-systemd-nemesis setup scripts
+# Purpose   : fzf-based menu to select and run arch-nemesis setup scripts
 ##################################################################################################################################
 #
 #   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
@@ -55,7 +55,7 @@ done
 
 SELECTED=$(printf '%s\n' "${MENU_LINES[@]}" | fzf \
     --multi \
-    --prompt="arch-systemd-nemesis > " \
+    --prompt="arch-nemesis > " \
     --header="TAB to select/deselect  |  ENTER to confirm  |  ESC to cancel" \
     --header-first \
     --bind "tab:toggle+down" \

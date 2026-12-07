@@ -1,5 +1,5 @@
 #!/bin/bash
-# Shared helpers for arch-systemd-nemesis setup scripts.
+# Shared helpers for arch-nemesis setup scripts.
 # Source this at the top of any script that calls pacman:
 #   source "$(dirname "$(readlink -f "$0")")/lib.sh"
 #

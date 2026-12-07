@@ -1,4 +1,4 @@
-# arch-systemd-nemesis
+# arch-nemesis
 
 Numbered post-install setup scripts for **Arch Linux + systemd + dwm + SDDM**,
 mirroring the run-standalone-or-via-fzf-menu structure of
@@ -20,8 +20,8 @@ See [`PORTING-NOTES.md`](PORTING-NOTES.md) for exactly what changed and why.
 ## Usage
 
 ```
-git clone https://github.com/zythros/arch-systemd-nemesis
-cd arch-systemd-nemesis
+git clone https://github.com/zythros/arch-nemesis
+cd arch-nemesis
 ./menu-fzf.sh
 ```
 

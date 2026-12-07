@@ -1,7 +1,7 @@
 # Project Notes
 
 Status snapshot as of 2026-08-21. Working context for
-`zythros/arch-systemd-nemesis` (Arch Linux, systemd, dwm, SDDM) — a
+`zythros/arch-nemesis` (Arch Linux, systemd, dwm, SDDM) — a
 systemd/Arch port of `zythros/artix-nemesis` (Artix Linux, OpenRC, dwm,
 LightDM). See that repo's own `NOTES.md` for the full history of what led
 to this port (Artix stability concerns tracing back to the systemd-ecosystem
@@ -10,7 +10,7 @@ session gaps, polkit/elogind gaps).
 
 ## Repos involved
 
-- **`zythros/arch-systemd-nemesis`** — this repo. Numbered post-install
+- **`zythros/arch-nemesis`** — this repo. Numbered post-install
   setup scripts (`801`–`895`), same run-standalone-or-via-`menu-fzf.sh`
   structure as artix-nemesis, plus standalone utilities
   (`kernel-rollback.sh`, `chaotic-aur-removal.sh`). `lib.sh` has shared
@@ -40,6 +40,9 @@ session gaps, polkit/elogind gaps).
   *different*, unrelated repo (plain Arch + chadwm, different machine,
   noted in artix-nemesis's own `NOTES.md`). Settled on
   **`arch-systemd-nemesis`** after offering alternatives.
+  *Update 2026-12-07:* the old `arch-nemesis` fork (of
+  `erikdubois/arcolinux-nemesis`) was deleted and this repo was renamed
+  `arch-systemd-nemesis` → `arch-nemesis`.
 - Scope confirmed via question: full port of all 16 scripts + `lib.sh` +
   `menu-fzf.sh` in one pass (not core-first-then-iterate), and create the
   GitHub repo immediately (public, matching artix-nemesis's own visibility)

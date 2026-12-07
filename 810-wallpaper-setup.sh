@@ -9,7 +9,7 @@ source "$(dirname "$(readlink -f "$0")")/lib.sh"
 # Author    : zythros
 # Purpose   : Set up wallpaper cycling system (can be run standalone)
 #
-# dwm differences vs arch-nemesis 810:
+# dwm differences vs the old arch-nemesis fork (arcolinux-nemesis) 810:
 #   - wallpaper.sh embedded (no installed_dir / local checkout dep)
 #   - autostart via ~/.xprofile instead of chadwm run.sh
 #   - no sxhkd keybind wiring (not used with this dwm setup)
