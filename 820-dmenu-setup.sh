@@ -144,9 +144,12 @@ mkdir -p "$HOME/.local/bin"
 
 echo
 echo "Writing $WRAPPER ..."
+# Green Matrix look, matching the SDDM theme (807): JetBrains Mono (803),
+# #00ff41 on black, selection inverted to black-on-green. dmenu's border
+# takes the selected background, so it is green too.
 cat > "$WRAPPER" <<'EOF'
 #!/bin/bash
-exec j4-dmenu-desktop --dmenu="dmenu -i -c -l 8 -fn 'monospace:size=12' -nb '#0a0a0a' -nf '#cdd6f4' -sb '#99f6e4' -sf '#0a0a0a'"
+exec j4-dmenu-desktop --dmenu="dmenu -i -c -l 8 -p '>' -fn 'JetBrainsMono Nerd Font Mono:size=12:style=Bold' -nb '#000000' -nf '#00ff41' -sb '#00ff41' -sf '#000000'"
 EOF
 chmod +x "$WRAPPER"
 
